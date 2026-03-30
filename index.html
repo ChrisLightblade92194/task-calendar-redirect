@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apri task condiviso</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #10131a;
+      color: #f5f7fb;
+    }
+
+    main {
+      width: min(560px, calc(100vw - 32px));
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    a {
+      color: #9cc7ff;
+      word-break: break-word;
+    }
+
+    .hint {
+      font-size: 0.95rem;
+      opacity: 0.88;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aprendo il task condiviso...</h1>
+    <p id="status">Se l'app e' installata, verra' aperta automaticamente tra un attimo.</p>
+    <p id="fallback" class="hidden">
+      Se non succede nulla, assicurati di avere installato Task Calendar Sharing e prova ad aprire manualmente questo link:
+      <br>
+      <a id="deepLink" href="#">Apri nell'app</a>
+    </p>
+    <p class="hint">Dopo l'apertura potrai controllare i dati importati e salvare il task per attivare il promemoria.</p>
+  </main>
+  <script>
+    (function () {
+      const query = window.location.search || "";
+      const deepLink = "taskcalendar://import" + query;
+      const deepLinkAnchor = document.getElementById("deepLink");
+      const fallback = document.getElementById("fallback");
+      const status = document.getElementById("status");
+
+      deepLinkAnchor.href = deepLink;
+
+      if (!query || query === "?") {
+        status.textContent = "Link non valido: mancano i dati del task condiviso.";
+        fallback.classList.remove("hidden");
+        return;
+      }
+
+      const showFallback = function () {
+        fallback.classList.remove("hidden");
+        status.textContent = "Se l'app non si apre automaticamente, usa il link qui sotto.";
+      };
+
+      window.setTimeout(showFallback, 1500);
+      window.location.href = deepLink;
+    })();
+  </script>
+</body>
+</html>
